@@ -23,27 +23,31 @@
             padding: 0;
         }
 
-        body {
-            font-family: 'Cinzel', serif, sans-serif;
+        html, body {
+            width: 100%;
+            min-height: 100vh;
             background-color: var(--bg-color);
             color: #333;
+            font-family: 'Cinzel', serif, sans-serif;
             text-align: center;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
             overflow-x: hidden;
-            perspective: 1000px;
+            overflow-y: auto; /* للسماح بالسكرول */
         }
 
-        /* ===== شاشة الظرف المغلق التفاعلية ===== */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px 40px 10px;
+        }
+
+        /* ===== شاشة الظرف المغلق ===== */
         .envelope-screen {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             background-color: var(--bg-color);
             display: flex;
             flex-direction: column;
@@ -53,6 +57,7 @@
             padding: 20px;
             cursor: pointer;
             transition: opacity 0.6s ease, transform 0.6s ease;
+            overflow-y: auto;
         }
 
         .envelope-screen.opened {
@@ -61,14 +66,15 @@
             pointer-events: none;
         }
 
+        /* تكبير كارت الظرف الخارجي ليملأ معظم الشاشة على الموبايل */
         .invitation-card {
             background-color: var(--card-bg);
-            width: 100%;
-            max-width: 440px;
-            padding: 40px 20px;
-            border-radius: 14px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            border: 2px solid var(--secondary-color);
+            width: 95%;
+            max-width: 500px;
+            padding: 50px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+            border: 3px solid var(--secondary-color);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -76,63 +82,57 @@
         }
 
         @keyframes pulseDepth {
-            0%, 100% {
-                transform: scale(0.97) translateZ(-10px);
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            }
-            50% {
-                transform: scale(1.03) translateZ(10px);
-                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
-            }
+            0%, 100% { transform: scale(0.98); }
+            50% { transform: scale(1.02); }
         }
 
         .top-subtitle {
-            font-size: 0.85rem;
-            letter-spacing: 1.2px;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
             color: #555;
             text-transform: uppercase;
-            margin-bottom: 15px;
-            font-weight: 600;
-            line-height: 1.5;
-            padding: 0 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.6;
+            padding: 0 5px;
         }
 
         .couple-names-style {
-            font-size: 3.2rem;
+            font-size: 3.8rem;
             color: var(--text-dark);
             font-family: 'Great Vibes', cursive;
-            margin: 10px 0;
+            margin: 15px 0;
             line-height: 1.1;
         }
 
         .and-symbol {
-            font-size: 1.8rem;
+            font-size: 2.2rem;
             color: var(--text-dark);
             font-family: 'Cinzel', serif;
-            margin: 5px 0;
+            margin: 8px 0;
             display: block;
         }
 
         .envelope-box {
             position: relative;
             width: 100%;
-            max-width: 260px;
-            height: 120px;
+            max-width: 300px;
+            height: 140px;
             background: #ede6dd;
-            border-radius: 8px;
+            border-radius: 12px;
             border: 1px solid #dcd3c8;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin: 20px 0;
+            margin: 25px 0;
         }
 
         .wax-seal {
-            width: 55px;
-            height: 55px;
+            width: 65px;
+            height: 65px;
             background: #8a1c2e;
             border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.35);
             border: 2px solid #5c101c;
             animation: pulseGlow 2.5s infinite;
         }
@@ -143,8 +143,8 @@
         }
 
         .tap-to-open {
-            margin-top: 15px;
-            font-size: 1.05rem;
+            margin-top: 20px;
+            font-size: 1.2rem;
             font-weight: bold;
             color: var(--text-dark);
             letter-spacing: 0.5px;
@@ -153,19 +153,19 @@
 
         @keyframes bounceText {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
+            50% { transform: translateY(-7px); }
         }
 
-        /* ===== محتوى الدعوة الداخلي ===== */
+        /* ===== محتوى الدعوة الداخلي كبير ويمتد بالسكرول ===== */
         .main-content {
-            max-width: 580px;
-            width: 100%;
+            width: 95%;
+            max-width: 650px;
             background: #ffffff;
-            padding: 40px 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
-            border: 2px solid #f1e5d1;
-            margin: 20px auto;
+            padding: 45px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+            border: 3px solid #f1e5d1;
+            margin: 20px auto 50px auto;
             display: none;
         }
 
@@ -175,59 +175,63 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .verse-ar {
             font-family: 'Amiri', serif;
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             color: #444;
-            margin: 25px 0;
-            line-height: 1.8;
+            margin: 30px 0;
+            line-height: 1.9;
             direction: rtl;
             padding: 0 10px;
         }
 
+        /* العداد التنازلي بحجم وافي */
         .countdown-container {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin: 25px 0;
+            gap: 12px;
+            margin: 30px 0;
             direction: ltr;
+            flex-wrap: wrap;
         }
 
         .time-box {
             background: linear-gradient(145deg, #6e2a36, #8a1c2e);
-            border: 1px solid var(--secondary-color);
-            border-radius: 12px;
-            padding: 10px 8px;
-            min-width: 65px;
-            box-shadow: 0 4px 12px rgba(110, 42, 54, 0.25);
+            border: 2px solid var(--secondary-color);
+            border-radius: 14px;
+            padding: 12px 10px;
+            min-width: 75px;
+            box-shadow: 0 5px 15px rgba(110, 42, 54, 0.25);
             color: #ffffff;
         }
 
         .time-number {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: bold;
             color: #d4af37;
             font-family: 'Segoe UI', Tahoma, sans-serif;
         }
 
         .time-label {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: #fdf8f2;
-            margin-top: 3px;
+            margin-top: 4px;
         }
 
+        /* معرض الصور كبير جداً ورأسي بالطول */
         .slider-container {
             position: relative;
             width: 100%;
-            margin: 25px 0;
+            margin: 30px 0;
             overflow: hidden;
-            border-radius: 12px;
+            border-radius: 16px;
             background: #faf6f0;
-            padding: 12px;
+            padding: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
         }
 
         .slider-wrapper {
@@ -235,42 +239,37 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 300px;
+            width: 100%;
         }
 
+        /* تكبير الصورة لتأخذ كامل عرض الموبايل مع ارتفاع يصل لـ 600px للسكرول */
         .slide-img {
             display: block;
             width: 100%;
             height: auto;
-            max-height: 450px;
+            max-height: 600px;
             object-fit: contain;
-            opacity: 1 !important;
-            filter: none !important;
-            border-radius: 10px;
+            border-radius: 12px;
+            transition: opacity 0.3s ease;
         }
 
         .slider-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background-color: rgba(139, 90, 43, 0.85);
+            background-color: rgba(139, 90, 43, 0.88);
             color: white;
             border: none;
-            width: 40px;
-            height: 40px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 10;
-            transition: background 0.3s, transform 0.2s;
-        }
-
-        .slider-btn:hover {
-            background-color: var(--primary-color);
-            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
         }
 
         .prev-btn { right: 10px; }
@@ -280,14 +279,14 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
-            margin-top: 15px;
+            gap: 10px;
+            margin-top: 20px;
             flex-wrap: wrap;
         }
 
         .dot {
-            width: 11px;
-            height: 11px;
+            width: 13px;
+            height: 13px;
             background-color: #dcd3c8;
             border-radius: 50%;
             cursor: pointer;
@@ -296,230 +295,9 @@
 
         .dot.active {
             background-color: var(--primary-color);
-            transform: scale(1.3);
+            transform: scale(1.35);
         }
 
         .details {
-            margin: 25px 0;
-            padding: 20px;
-            background: #fdf8f2;
-            border-radius: 12px;
-            border-left: 5px solid var(--secondary-color);
-            text-align: left;
-        }
-
-        .details p {
-            font-size: 1.1rem;
-            margin: 8px 0;
-            color: #444;
-            font-weight: 500;
-        }
-
-        .map-btn {
-            display: inline-block;
-            background-color: var(--secondary-color);
-            color: #fff;
-            padding: 12px 25px;
-            font-size: 1rem;
-            border-radius: 25px;
-            text-decoration: none;
-            margin-top: 15px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-        }
-
-        .footer {
-            margin-top: 25px;
-            font-size: 1.15rem;
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="envelope-screen" id="envelopeScreen" onclick="openEnvelope()">
-        <div class="invitation-card">
-            <div class="top-subtitle">We cordially invite you to attend the marriage contract signing (katb al-kitab)</div>
-            
-            <div class="couple-names-style">
-                Samir
-                <span class="and-symbol">&</span>
-                Aya
-            </div>
-
-            <div class="envelope-box">
-                <div class="wax-seal"></div>
-            </div>
-
-            <div style="color: #666; font-size: 0.85rem; letter-spacing: 1px;">THE BEGINNING OF FOREVER</div>
-        </div>
-        
-        <div class="tap-to-open">Tap anywhere to open ✉️</div>
-    </div>
-
-    <div class="main-content" id="mainContent">
-        <div class="top-subtitle">We cordially invite you to attend the marriage contract signing (katb al-kitab)</div>
-        
-        <div class="couple-names-style" style="font-size: 3.5rem;">
-            Samir
-            <span class="and-symbol">&</span>
-            Aya
-        </div>
-
-        <p class="verse-ar">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"</p>
-
-        <div class="countdown-container">
-            <div class="time-box">
-                <div class="time-number" id="days">00</div>
-                <div class="time-label">Days</div>
-            </div>
-            <div class="time-box">
-                <div class="time-number" id="hours">00</div>
-                <div class="time-label">Hours</div>
-            </div>
-            <div class="time-box">
-                <div class="time-number" id="minutes">00</div>
-                <div class="time-label">Mins</div>
-            </div>
-            <div class="time-box">
-                <div class="time-number" id="seconds">00</div>
-                <div class="time-label">Secs</div>
-            </div>
-        </div>
-
-        <div class="slider-container">
-            <div class="slider-wrapper">
-                <button class="slider-btn prev-btn" onclick="changeSlide(1, event)">❯</button>
-                <img id="currentImage" class="slide-img" src="./image_1.png" alt="Couple Photo">
-                <button class="slider-btn next-btn" onclick="changeSlide(-1, event)">❮</button>
-            </div>
-            <div class="dots-container">
-                <span class="dot active" onclick="goToSlide(0, event)"></span>
-                <span class="dot" onclick="goToSlide(1, event)"></span>
-                <span class="dot" onclick="goToSlide(2, event)"></span>
-                <span class="dot" onclick="goToSlide(3, event)"></span>
-                <span class="dot" onclick="goToSlide(4, event)"></span>
-                <span class="dot" onclick="goToSlide(5, event)"></span>
-                <span class="dot" onclick="goToSlide(6, event)"></span>
-            </div>
-        </div>
-
-        <audio id="weddingMusic" loop>
-            <source src="Music.mp3" type="audio/mpeg">
-        </audio>
-
-        <div class="details">
-            <p><strong>🗓️ Date:</strong> Thursday, Dec 31, 2026</p>
-            <p><strong>⏰ Time:</strong> 2:00 PM</p>
-            <p style="margin-top: 12px;"><strong>📍 Venue:</strong> Green & Crystal Halls</p>
-            
-            <a href="https://maps.app.goo.gl/FuwWFoWyjxLFKwdWA" target="_blank" class="map-btn">📍 Open Location on Map</a>
-        </div>
-
-        <div class="footer">
-            Your presence completes our joy! ❤️
-        </div>
-    </div>
-
-    <script>
-        function openEnvelope() {
-            var env = document.getElementById('envelopeScreen');
-            var main = document.getElementById('mainContent');
-            if (env) {
-                env.classList.add('opened');
-                setTimeout(function() {
-                    env.style.display = 'none';
-                }, 600);
-            }
-            if (main) {
-                main.classList.add('visible');
-            }
-            var music = document.getElementById('weddingMusic');
-            if (music) {
-                music.play().catch(function(e) {});
-            }
-        }
-
-        var images = [
-            "./image_1.png",
-            "./image_2.png",
-            "./image_3.png",
-            "./image_4.png",
-            "./image_5.jpeg",
-            "./image_6.jpeg",
-            "./image_7.jpeg"
-        ];
-        var currentIndex = 0;
-
-        var imgElem = document.getElementById('currentImage');
-        var altExts = [".jpg", ".jpeg", ".PNG", ".JPG", ".JPEG"];
-        var altIdx = 0;
-
-        if (imgElem) {
-            imgElem.onerror = function() {
-                if (currentIndex === 0 && altIdx < altExts.length) {
-                    var nextSrc = "./image_1" + altExts[altIdx];
-                    altIdx++;
-                    images[0] = nextSrc;
-                    this.src = nextSrc;
-                }
-            };
-        }
-
-        function goToSlide(index, e) {
-            if (e) e.stopPropagation();
-            currentIndex = index;
-            updateSlider();
-        }
-
-        function changeSlide(direction, e) {
-            if (e) e.stopPropagation();
-            currentIndex += direction;
-            if (currentIndex >= images.length) {
-                currentIndex = 0;
-            } else if (currentIndex < 0) {
-                currentIndex = images.length - 1;
-            }
-            updateSlider();
-        }
-
-        function updateSlider() {
-            var img = document.getElementById('currentImage');
-            if (img) {
-                img.src = images[currentIndex];
-            }
-            var dots = document.querySelectorAll('.dot');
-            dots.forEach(function(dot, idx) {
-                if (idx === currentIndex) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
-            });
-        }
-
-        var eventDate = new Date('December 31, 2026 14:00:00').getTime();
-
-        function updateCountdown() {
-            var now = new Date().getTime();
-            var difference = eventDate - now;
-            if (difference > 0) {
-                var days = Math.floor(difference / (1000 * 60 * 60 * 24));
-                var hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                var minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                var seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-                document.getElementById('days').innerText = days < 10 ? '0' + days : days;
-                document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
-                document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
-                document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
-            }
-        }
-
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-    </script>
-
-</body>
-</html>
+            margin: 30px 0;
+            padding
