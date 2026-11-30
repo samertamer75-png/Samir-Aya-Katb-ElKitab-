@@ -272,7 +272,7 @@
 <body>
 
   <!-- الظرف في النص بالكامل -->
-  <div id="cover" onclick="openInvite()">
+  <div id="cover">
     <div class="cover-card">
       <div class="top-line">We invite you to</div>
       <div class="names">Samir &amp; Aya</div>
@@ -300,9 +300,9 @@
 
     <div class="slider-box">
       <div class="slider-wrapper">
-        <button type="button" class="arrow-btn arrow-right" onclick="nextImg()" aria-label="Next image">❯</button>
+        <button type="button" class="arrow-btn arrow-right" id="nextBtn" aria-label="Next image">❯</button>
         <img id="slide" class="photo" src="image_1.png" alt="Samir &amp; Aya" />
-        <button type="button" class="arrow-btn arrow-left" onclick="prevImg()" aria-label="Previous image">❮</button>
+        <button type="button" class="arrow-btn arrow-left" id="prevBtn" aria-label="Previous image">❮</button>
       </div>
       <div id="imgNote" class="img-note"></div>
     </div>
@@ -323,6 +323,7 @@
     var audio = document.getElementById("music");
     var audioSources = ["Music.mp3", "./Music.mp3", "music.mp3", "./music.mp3"];
     var audioSrcIndex = 0;
+    var isOpened = false;
 
     function tryPlayAudio() {
       try {
@@ -346,14 +347,28 @@
     }
 
     function openInvite() {
+      if (isOpened) return;
+      isOpened = true;
       tryPlayAudio();
       var coverEl = document.getElementById("cover");
       var contentEl = document.getElementById("content");
-      if (coverEl) coverEl.style.display = "none";
-      if (contentEl) contentEl.style.display = "block";
+      if (coverEl) {
+        coverEl.style.setProperty("display", "none", "important");
+      }
+      if (contentEl) {
+        contentEl.style.setProperty("display", "block", "important");
+      }
       try {
         window.scrollTo(0, 0);
       } catch (err) {}
+    }
+
+    var coverNode = document.getElementById("cover");
+    if (coverNode) {
+      coverNode.addEventListener("click", openInvite);
+      coverNode.addEventListener("touchend", function () {
+        openInvite();
+      }, { passive: true });
     }
 
     var imgs = [
@@ -369,6 +384,8 @@
     var tried = {};
     var slideElem = document.getElementById("slide");
     var noteElem = document.getElementById("imgNote");
+    var nextBtn = document.getElementById("nextBtn");
+    var prevBtn = document.getElementById("prevBtn");
 
     function getCandidates(path) {
       var base = path.replace(/\.(png|jpg|jpeg|PNG|JPG|JPEG)$/, "");
@@ -409,4 +426,42 @@
       };
     }
 
-    function renderImg()
+    function renderImg() {
+      if (slideElem) slideElem.src = imgs[i];
+    }
+
+    function nextImg() {
+      i = (i + 1) % imgs.length;
+      renderImg();
+    }
+
+    function prevImg() {
+      i = (i - 1 + imgs.length) % imgs.length;
+      renderImg();
+    }
+
+    if (nextBtn) nextBtn.addEventListener("click", function (e) { e.stopPropagation(); nextImg(); });
+    if (prevBtn) prevBtn.addEventListener("click", function (e) { e.stopPropagation(); prevImg(); });
+
+    var target = new Date("December 31, 2026 14:00:00").getTime();
+    function tickCountdown() {
+      try {
+        var diff = target - Date.now();
+        if (diff <= 0) return;
+        var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+        var dEl = document.getElementById("d");
+        var hEl = document.getElementById("h");
+        var mEl = document.getElementById("m");
+        var sEl = document.getElementById("s");
+        if (dEl) dEl.textContent = pad(Math.floor(diff / 86400000));
+        if (hEl) hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        if (mEl) mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        if (sEl) sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+      } catch (err) {}
+    }
+
+    setInterval(tickCountdown, 1000);
+    tickCountdown();
+  </script>
+</body>
+</html>
