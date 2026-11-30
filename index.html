@@ -4,160 +4,282 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Samir &amp; Aya - Katb Al-Kitab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Georgia, serif;
-      background: #e8e3dc;
-      color: #333;
-      text-align: center;
-      padding: 20px 12px 50px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
       min-height: 100vh;
+      background-color: #e8e3dc;
+      color: #333;
+      font-family: 'Cinzel', Georgia, serif;
+      text-align: center;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 10px 60px;
+    }
+
+    /* ===== الغلاف الخارجي في النص وكبير ===== */
     #cover {
-      max-width: 480px;
-      margin: 30px auto;
-      background: #f9f6f0;
-      border: 2px solid #d4af37;
-      border-radius: 18px;
-      padding: 40px 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #e8e3dc;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 12px;
+      z-index: 9999;
       cursor: pointer;
+      overflow-y: auto;
     }
+
+    .cover-card {
+      width: 96%;
+      max-width: 520px;
+      background-color: #f9f6f0;
+      border: 2.5px solid #d4af37;
+      border-radius: 22px;
+      padding: 46px 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
     .top-line {
-      font-size: 0.95rem;
-      color: #555;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-    .names {
-      font-size: 2.6rem;
-      color: #6e2a36;
-      margin: 10px 0;
-    }
-    .sub-event {
-      font-size: 0.95rem;
-      color: #6e2a36;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: bold;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-    .seal {
-      width: 58px;
-      height: 58px;
-      margin: 22px auto;
-      border-radius: 50%;
-      background: #8a1c2e;
-      border: 2px solid #d4af37;
-    }
-    .open-hint {
       font-size: 1.05rem;
+      color: #555;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .names {
+      font-size: 4.1rem;
+      font-family: 'Great Vibes', cursive;
+      color: #6e2a36;
+      margin: 8px 0;
+      line-height: 1.1;
+    }
+
+    .sub-event {
+      font-size: 1.05rem;
+      color: #6e2a36;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 6px;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .seal {
+      width: 68px;
+      height: 68px;
+      margin: 14px auto 20px;
+      border-radius: 50%;
+      background-color: #8a1c2e;
+      border: 2.5px solid #d4af37;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .open-hint {
+      font-size: 1.2rem;
       font-weight: bold;
       color: #6e2a36;
-      margin-top: 10px;
+      margin-top: 8px;
     }
+
     .bottom-quote {
-      margin-top: 18px;
-      font-size: 1rem;
+      margin-top: 22px;
+      font-size: 1.1rem;
       color: #8b5a2b;
       font-weight: bold;
       line-height: 1.6;
+      max-width: 460px;
     }
+
+    /* ===== المحتوى الداخلي ===== */
     #content {
       display: none;
-      max-width: 620px;
-      margin: 20px auto;
-      background: #fff;
-      border: 2px solid #d4af37;
-      border-radius: 20px;
-      padding: 32px 18px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      width: 96%;
+      max-width: 640px;
+      margin: 16px auto 50px;
+      background-color: #ffffff;
+      border: 2.5px solid #d4af37;
+      border-radius: 22px;
+      padding: 36px 18px 46px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
     }
+
+    .music-bar {
+      margin: 14px auto 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .music-btn {
+      background-color: #6e2a36;
+      color: #fff;
+      border: 1.5px solid #d4af37;
+      border-radius: 24px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
     .verse {
       direction: rtl;
-      font-size: 1.35rem;
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
       line-height: 1.9;
       color: #444;
-      margin: 20px 0;
+      margin: 22px 0;
     }
+
     .countdown {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin: 22px 0;
+      margin: 24px 0;
       direction: ltr;
       flex-wrap: wrap;
     }
+
     .box {
-      background: #6e2a36;
+      background-color: #6e2a36;
       color: #fff;
-      border: 1px solid #d4af37;
-      border-radius: 12px;
-      padding: 10px;
-      min-width: 68px;
+      border: 1.5px solid #d4af37;
+      border-radius: 14px;
+      padding: 12px 10px;
+      min-width: 72px;
     }
-    .num { font-size: 1.5rem; font-weight: bold; color: #d4af37; }
-    .lbl { font-size: 0.8rem; margin-top: 2px; }
+
+    .num {
+      font-size: 1.75rem;
+      font-weight: bold;
+      color: #d4af37;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .lbl {
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+
+    .slider-box {
+      background-color: #faf6f0;
+      border: 1px solid #efe5d5;
+      border-radius: 16px;
+      padding: 14px 10px;
+      margin: 24px 0;
+    }
+
     .photo {
       display: block;
       width: 100%;
-      max-height: 520px;
+      max-height: 560px;
       object-fit: contain;
       border-radius: 12px;
-      background: #faf6f0;
-      margin: 18px auto 12px;
+      margin: 8px auto 14px;
     }
+
+    .img-note {
+      display: none;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: #8a1c2e;
+      font-family: Tahoma, sans-serif;
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
     .controls button {
-      background: #8b5a2b;
+      background-color: #8b5a2b;
       color: #fff;
       border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
+      border-radius: 10px;
+      padding: 11px 22px;
       font-size: 1rem;
-      margin: 0 6px;
+      font-weight: bold;
       cursor: pointer;
     }
+
     .details {
       text-align: left;
-      background: #fdf8f2;
+      background-color: #fdf8f2;
       border-left: 5px solid #d4af37;
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 14px;
+      padding: 20px 18px;
       margin-top: 24px;
-      line-height: 1.8;
-      font-size: 1.05rem;
+      line-height: 1.85;
+      font-size: 1.1rem;
     }
+
     .map-btn {
       display: inline-block;
-      margin-top: 14px;
-      background: #d4af37;
+      margin-top: 16px;
+      background-color: #d4af37;
       color: #fff;
       text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 24px;
+      padding: 13px 24px;
+      border-radius: 26px;
       font-weight: bold;
     }
   </style>
 </head>
 <body>
 
+  <!-- الظرف في النص بالكامل -->
   <div id="cover" onclick="openInvite()">
-    <div class="top-line">We invite you to</div>
-    <div class="names">Samir &amp; Aya</div>
-    <div class="sub-event">marriage contract signing (Katb Al-Kitab)</div>
-    <div class="seal"></div>
-    <div class="open-hint">Tap anywhere to open ✉️</div>
+    <div class="cover-card">
+      <div class="top-line">We invite you to</div>
+      <div class="names">Samir &amp; Aya</div>
+      <div class="sub-event">marriage contract signing (Katb Al-Kitab)</div>
+      <div class="seal"></div>
+      <div class="open-hint">Tap anywhere to open ✉️</div>
+    </div>
     <div class="bottom-quote">Our story was written in the stars, and now it begins today. ✨</div>
   </div>
 
+  <!-- المحتوى الداخلي -->
   <div id="content">
     <div class="top-line">We invite you to</div>
     <div class="names">Samir &amp; Aya</div>
     <div class="sub-event">marriage contract signing (Katb Al-Kitab)</div>
+
+    <div class="music-bar">
+      <button type="button" class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">🎵 Play / Pause Music</button>
+    </div>
 
     <p class="verse">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"</p>
 
@@ -168,13 +290,16 @@
       <div class="box"><div class="num" id="s">00</div><div class="lbl">Secs</div></div>
     </div>
 
-    <img id="slide" class="photo" src="image_1.png" alt="Samir &amp; Aya" />
-    <div class="controls">
-      <button type="button" onclick="prevImg()">Prev</button>
-      <button type="button" onclick="nextImg()">Next</button>
+    <div class="slider-box">
+      <img id="slide" class="photo" src="image_1.png" alt="Samir &amp; Aya" />
+      <div id="imgNote" class="img-note"></div>
+      <div class="controls">
+        <button type="button" onclick="prevImg()">Prev</button>
+        <button type="button" onclick="nextImg()">Next</button>
+      </div>
     </div>
 
-    <audio id="music" loop>
+    <audio id="music" loop preload="auto">
       <source src="Music.mp3" type="audio/mpeg" />
     </audio>
 
@@ -185,15 +310,35 @@
       <a class="map-btn" href="https://maps.app.goo.gl/FuwWFoWyjxLFKwdWA" target="_blank" rel="noopener">Open Location on Map</a>
     </div>
 
-    <div class="bottom-quote">Our story was written in the stars, and now it begins today. ✨</div>
+    <div class="bottom-quote" style="margin: 24px auto 0;">Our story was written in the stars, and now it begins today. ✨</div>
   </div>
 
   <script>
+    var audio = document.getElementById("music");
+    var musicBtn = document.getElementById("musicToggleBtn");
+
+    function updateMusicLabel() {
+      if (!audio || !musicBtn) return;
+      musicBtn.textContent = audio.paused ? "🎵 Play Music" : "⏸️ Pause Music";
+    }
+
     function openInvite() {
       document.getElementById("cover").style.display = "none";
       document.getElementById("content").style.display = "block";
-      var audio = document.getElementById("music");
-      if (audio) audio.play().catch(function(){});
+      window.scrollTo(0, 0);
+      if (audio) {
+        audio.play().then(updateMusicLabel).catch(updateMusicLabel);
+      }
+    }
+
+    function toggleMusic() {
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().then(updateMusicLabel).catch(updateMusicLabel);
+      } else {
+        audio.pause();
+        updateMusicLabel();
+      }
     }
 
     var imgs = [
@@ -206,23 +351,68 @@
       "image_7.jpeg"
     ];
     var i = 0;
-    function renderImg() {
-      document.getElementById("slide").src = imgs[i];
+    var tried = {};
+    var slideElem = document.getElementById("slide");
+    var noteElem = document.getElementById("imgNote");
+
+    function getCandidates(path) {
+      var base = path.replace(/\.(png|jpg|jpeg|PNG|JPG|JPEG)$/, "");
+      return [
+        base + ".png",
+        base + ".jpg",
+        base + ".jpeg",
+        base + ".PNG",
+        base + ".JPG",
+        base + ".JPEG"
+      ];
     }
+
+    if (slideElem) {
+      slideElem.onload = function () {
+        if (noteElem) {
+          noteElem.style.display = "none";
+          noteElem.textContent = "";
+        }
+      };
+
+      slideElem.onerror = function () {
+        if (!tried[i]) {
+          tried[i] = { list: getCandidates(imgs[i]), idx: 0 };
+        }
+        var st = tried[i];
+        while (st.idx < st.list.length && st.list[st.idx] === this.getAttribute("src")) {
+          st.idx++;
+        }
+        if (st.idx < st.list.length) {
+          var nextPath = st.list[st.idx++];
+          imgs[i] = nextPath;
+          this.src = nextPath;
+        } else if (noteElem) {
+          noteElem.style.display = "block";
+          noteElem.textContent = "Image not found: " + imgs[i];
+        }
+      };
+    }
+
+    function renderImg() {
+      if (slideElem) slideElem.src = imgs[i];
+    }
+
     function nextImg() {
       i = (i + 1) % imgs.length;
       renderImg();
     }
+
     function prevImg() {
       i = (i - 1 + imgs.length) % imgs.length;
       renderImg();
     }
 
     var target = new Date("December 31, 2026 14:00:00").getTime();
-    setInterval(function() {
+    setInterval(function () {
       var diff = target - Date.now();
       if (diff <= 0) return;
-      var pad = function(n) { return n < 10 ? "0" + n : n; };
+      var pad = function (n) { return n < 10 ? "0" + n : n; };
       document.getElementById("d").textContent = pad(Math.floor(diff / 86400000));
       document.getElementById("h").textContent = pad(Math.floor((diff % 86400000) / 3600000));
       document.getElementById("m").textContent = pad(Math.floor((diff % 3600000) / 60000));
