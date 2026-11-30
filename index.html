@@ -3,165 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katb Al-Kitab - Samir &amp; Aya</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <title>Samir &amp; Aya - Katb Al-Kitab</title>
   <style>
-    :root {
-      --primary-color: #8b5a2b;
-      --secondary-color: #d4af37;
-      --bg-color: #e8e3dc;
-      --card-bg: #f9f6f0;
-      --text-dark: #6e2a36;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      background-color: var(--bg-color);
-      color: #333;
-      font-family: 'Cinzel', Georgia, serif;
-      text-align: center;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 18px 10px 60px;
+      font-family: Georgia, serif;
+      background: #e8e3dc;
+      color: #333;
+      text-align: center;
+      padding: 20px 12px 50px;
+      min-height: 100vh;
     }
-
-    /* ===== الغلاف الخارجي التفاعلي ===== */
-    .envelope-screen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: var(--bg-color);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      padding: 20px 12px;
+    #cover {
+      max-width: 480px;
+      margin: 30px auto;
+      background: #f9f6f0;
+      border: 2px solid #d4af37;
+      border-radius: 18px;
+      padding: 40px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
       cursor: pointer;
-      transition: opacity 0.45s ease;
-      overflow-y: auto;
     }
-
-    .envelope-screen.opened {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .invitation-card {
-      background-color: var(--card-bg);
-      width: 96%;
-      max-width: 500px;
-      padding: 44px 22px;
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
-      border: 2.5px solid var(--secondary-color);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: pulseCard 2.8s infinite ease-in-out;
-    }
-
-    @keyframes pulseCard {
-      0%, 100% { transform: scale(0.98); }
-      50% { transform: scale(1.02); }
-    }
-
-    .top-invite-line {
+    .top-line {
       font-size: 0.95rem;
-      letter-spacing: 1.4px;
       color: #555;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .couple-names-style {
-      font-size: 3.8rem;
-      color: var(--text-dark);
-      font-family: 'Great Vibes', cursive;
-      margin: 6px 0;
-      line-height: 1.1;
-    }
-
-    .event-title-line {
-      font-size: 1rem;
-      letter-spacing: 1.4px;
-      color: var(--text-dark);
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-top: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
       line-height: 1.5;
     }
-
-    .envelope-box {
-      position: relative;
-      width: 100%;
-      max-width: 280px;
-      height: 128px;
-      background: #ede6dd;
-      border-radius: 12px;
-      border: 1px solid #dcd3c8;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 18px 0;
+    .names {
+      font-size: 2.6rem;
+      color: #6e2a36;
+      margin: 10px 0;
     }
-
-    .wax-seal {
-      width: 60px;
-      height: 60px;
-      background: #8a1c2e;
+    .sub-event {
+      font-size: 0.95rem;
+      color: #6e2a36;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .seal {
+      width: 58px;
+      height: 58px;
+      margin: 22px auto;
       border-radius: 50%;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+      background: #8a1c2e;
       border: 2px solid #d4af37;
     }
-
-    .tap-to-open {
-      margin-top: 16px;
-      font-size: 1.15rem;
+    .open-hint {
+      font-size: 1.05rem;
       font-weight: bold;
-      color: var(--text-dark);
-      letter-spacing: 0.6px;
+      color: #6e2a36;
+      margin-top: 10px;
     }
-
-    /* ===== المحتوى الداخلي ===== */
-    .main-content {
-      width: 96%;
-      max-width: 640px;
-      background: #ffffff;
-      padding: 40px 20px 50px;
-      border-radius: 22px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
-      border: 2.5px solid #f1e5d1;
-      margin: 16px auto 50px;
+    .bottom-quote {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: #8b5a2b;
+      font-weight: bold;
+      line-height: 1.6;
+    }
+    #content {
       display: none;
+      max-width: 620px;
+      margin: 20px auto;
+      background: #fff;
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 32px 18px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
     }
-
-    .main-content.visible {
-      display: block;
-    }
-
-    .verse-ar {
-      font-family: 'Amiri', serif;
-      font-size: 1.45rem;
+    .verse {
+      direction: rtl;
+      font-size: 1.35rem;
+      line-height: 1.9;
       color: #444;
-      margin: 22px 0 26px;
-      line-height
+      margin: 20px 0;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0;
+      direction: ltr;
+      flex-wrap: wrap;
+    }
+    .box {
+      background: #6e2a36;
+      color: #fff;
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 68px;
+    }
+    .num { font-size: 1.5rem; font-weight: bold; color: #d4af37; }
+    .lbl { font-size: 0.8rem; margin-top: 2px; }
+    .photo {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #faf6f0;
+      margin: 18px auto 12px;
+    }
+    .controls button {
+      background: #8b5a2b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      margin: 0 6px;
+      cursor: pointer;
+    }
+    .details {
+      text-align: left;
+      background: #fdf8f2;
+      border-left: 5px solid #d4af37;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 24px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    .map-btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: #d4af37;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cover" onclick="openInvite()">
+    <div class="top-line">We invite you to</div>
+    <div class="names">Samir &amp; Aya</div>
+    <div class="sub-event">marriage contract signing (Katb Al-Kitab)</div>
+    <div class="seal"></div>
+    <div class="open-hint">Tap anywhere to open ✉️</div>
+    <div class="bottom-quote">Our story was written in the stars, and now it begins today. ✨</div>
+  </div>
+
+  <div id="content">
+    <div class="top-line">We invite you to</div>
+    <div class="names">Samir &amp; Aya</div>
+    <div class="sub-event">marriage contract signing (Katb Al-Kitab)</div>
+
+    <p class="verse">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"</p>
+
+    <div class="countdown">
+      <div class="box"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+      <div class="box"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+      <div class="box"><div class="num" id="m">00</div><div class="lbl">Mins</div></div>
+      <div class="box"><div class="num" id="s">00</div><div class="lbl">Secs</div></div>
+    </div>
+
+    <img id="slide" class="photo" src="image_1.png" alt="Samir &amp; Aya" />
+    <div class="controls">
+      <button type="button" onclick="prevImg()">Prev</button>
+      <button type="button" onclick="nextImg()">Next</button>
+    </div>
+
+    <audio id="music" loop>
+      <source src="Music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="details">
+      <div><strong>Date:</strong> Thursday, Dec 31, 2026</div>
+      <div><strong>Time:</strong> 2:00 PM</div>
+      <div><strong>Venue:</strong> Green &amp; Crystal Halls</div>
+      <a class="map-btn" href="https://maps.app.goo.gl/FuwWFoWyjxLFKwdWA" target="_blank" rel="noopener">Open Location on Map</a>
+    </div>
+
+    <div class="bottom-quote">Our story was written in the stars, and now it begins today. ✨</div>
+  </div>
+
+  <script>
+    function openInvite() {
+      document.getElementById("cover").style.display = "none";
+      document.getElementById("content").style.display = "block";
+      var audio = document.getElementById("music");
+      if (audio) audio.play().catch(function(){});
+    }
+
+    var imgs = [
+      "image_1.png",
+      "image_2.png",
+      "image_3.png",
+      "image_4.png",
+      "image_5.jpeg",
+      "image_6.jpeg",
+      "image_7.jpeg"
+    ];
+    var i = 0;
+    function renderImg() {
+      document.getElementById("slide").src = imgs[i];
+    }
+    function nextImg() {
+      i = (i + 1) % imgs.length;
+      renderImg();
+    }
+    function prevImg() {
+      i = (i - 1 + imgs.length) % imgs.length;
+      renderImg();
+    }
+
+    var target = new Date("December 31, 2026 14:00:00").getTime();
+    setInterval(function() {
+      var diff = target - Date.now();
+      if (diff <= 0) return;
+      var pad = function(n) { return n < 10 ? "0" + n : n; };
+      document.getElementById("d").textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById("h").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById("m").textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById("s").textContent = pad(Math.floor((diff % 60000) / 1000));
+    }, 1000);
+  </script>
+</body>
+</html>
