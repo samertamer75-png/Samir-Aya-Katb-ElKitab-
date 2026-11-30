@@ -32,6 +32,33 @@
       padding: 16px 10px 60px;
     }
 
+    @keyframes cardHeartbeat {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0.35);
+      }
+      14% {
+        transform: scale(1.025);
+        box-shadow: 0 18px 42px rgba(110, 42, 54, 0.22), 0 0 0 12px rgba(212, 175, 55, 0);
+      }
+      28% {
+        transform: scale(1);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0);
+      }
+      42% {
+        transform: scale(1.018);
+        box-shadow: 0 16px 38px rgba(110, 42, 54, 0.19), 0 0 0 8px rgba(212, 175, 55, 0);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0);
+      }
+    }
+
     /* ===== الغلاف الخارجي في النص وكبير ===== */
     #cover {
       position: fixed;
@@ -47,6 +74,7 @@
       z-index: 9999;
       cursor: pointer;
       overflow-y: auto;
+      touch-action: manipulation;
     }
 
     .cover-card {
@@ -61,6 +89,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      animation: cardHeartbeat 1.8s ease-in-out infinite;
+      will-change: transform, box-shadow;
     }
 
     .top-line {
@@ -92,33 +122,6 @@
       line-height: 1.5;
     }
 
-    @keyframes heartbeatPulse {
-      0% {
-        transform: scale(1);
-        box-shadow: 0 6px 16px rgba(138, 28, 46, 0.28), 0 0 0 0 rgba(138, 28, 46, 0.45);
-      }
-      14% {
-        transform: scale(1.13);
-        box-shadow: 0 8px 22px rgba(138, 28, 46, 0.38), 0 0 0 10px rgba(138, 28, 46, 0);
-      }
-      28% {
-        transform: scale(1);
-        box-shadow: 0 6px 16px rgba(138, 28, 46, 0.28), 0 0 0 0 rgba(138, 28, 46, 0);
-      }
-      42% {
-        transform: scale(1.1);
-        box-shadow: 0 8px 20px rgba(138, 28, 46, 0.35), 0 0 0 8px rgba(138, 28, 46, 0);
-      }
-      70% {
-        transform: scale(1);
-        box-shadow: 0 6px 16px rgba(138, 28, 46, 0.28), 0 0 0 0 rgba(138, 28, 46, 0);
-      }
-      100% {
-        transform: scale(1);
-        box-shadow: 0 6px 16px rgba(138, 28, 46, 0.28), 0 0 0 0 rgba(138, 28, 46, 0);
-      }
-    }
-
     .seal {
       width: 68px;
       height: 68px;
@@ -127,8 +130,6 @@
       background-color: #8a1c2e;
       border: 2.5px solid #d4af37;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-      animation: heartbeatPulse 1.6s ease-in-out infinite;
-      will-change: transform, box-shadow;
     }
 
     .card-quote {
@@ -301,7 +302,7 @@
 <body>
 
   <!-- الظرف في النص بالكامل -->
-  <div id="cover">
+  <div id="cover" onclick="unlockInvite()">
     <div class="cover-card">
       <div class="top-line">We invite you to</div>
       <div class="names">Samir &amp; Aya</div>
@@ -342,4 +343,165 @@
       <div><strong>Date:</strong> Thursday, Dec 31, 2026</div>
       <div><strong>Time:</strong> 2:00 PM</div>
       <div><strong>Venue:</strong> Green &amp; Crystal Halls</div>
-      <a class="map-btn" href="https
+      <a class="map-btn" href="https://maps.app.goo.gl/FuwWFoWyjxLFKwdWA" target="_blank" rel="noopener">Open Location on Map</a>
+    </div>
+
+    <div class="bottom-quote" style="margin: 24px auto 0;">Our story was written in the stars, and now it begins today. ✨</div>
+  </div>
+
+  <script>
+    var audio = document.getElementById("music");
+    var audioSources = ["Music.mp3", "./Music.mp3", "music.mp3", "./music.mp3"];
+    var audioSrcIndex = 0;
+
+    function tryPlayAudio() {
+      try {
+        if (!audio) return;
+        audio.volume = 1.0;
+        var playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {
+            audioSrcIndex++;
+            if (audioSrcIndex < audioSources.length) {
+              audio.src = audioSources[audioSrcIndex];
+              audio.load();
+              var nextPromise = audio.play();
+              if (nextPromise && typeof nextPromise.catch === "function") {
+                nextPromise.catch(function () {});
+              }
+            }
+          });
+        }
+      } catch (err) {}
+    }
+
+    function unlockInvite() {
+      tryPlayAudio();
+      var coverEl = document.getElementById("cover");
+      var contentEl = document.getElementById("content");
+      if (coverEl) {
+        coverEl.style.display = "none";
+        coverEl.style.visibility = "hidden";
+        coverEl.style.opacity = "0";
+        coverEl.style.pointerEvents = "none";
+      }
+      if (contentEl) {
+        contentEl.style.display = "block";
+        contentEl.style.visibility = "visible";
+        contentEl.style.opacity = "1";
+      }
+      try {
+        window.scrollTo(0, 0);
+      } catch (err) {}
+    }
+
+    var coverNode = document.getElementById("cover");
+    if (coverNode) {
+      coverNode.addEventListener("click", unlockInvite);
+      coverNode.addEventListener("pointerdown", unlockInvite);
+    }
+
+    var imgs = [
+      "image_1.png",
+      "image_2.png",
+      "image_3.png",
+      "image_4.png",
+      "image_5.jpeg",
+      "image_6.jpeg",
+      "image_7.jpeg"
+    ];
+    var i = 0;
+    var tried = {};
+    var slideElem = document.getElementById("slide");
+    var noteElem = document.getElementById("imgNote");
+    var nextBtn = document.getElementById("nextBtn");
+    var prevBtn = document.getElementById("prevBtn");
+
+    function getCandidates(path) {
+      var base = path.replace(/\.(png|jpg|jpeg|PNG|JPG|JPEG)$/, "");
+      return [
+        base + ".png",
+        base + ".jpg",
+        base + ".jpeg",
+        base + ".PNG",
+        base + ".JPG",
+        base + ".JPEG"
+      ];
+    }
+
+    if (slideElem) {
+      slideElem.onload = function () {
+        if (noteElem) {
+          noteElem.style.display = "none";
+          noteElem.textContent = "";
+        }
+      };
+
+      slideElem.onerror = function () {
+        if (!tried[i]) {
+          tried[i] = { list: getCandidates(imgs[i]), idx: 0 };
+        }
+        var st = tried[i];
+        while (st.idx < st.list.length && st.list[st.idx] === this.getAttribute("src")) {
+          st.idx++;
+        }
+        if (st.idx < st.list.length) {
+          var nextPath = st.list[st.idx++];
+          imgs[i] = nextPath;
+          this.src = nextPath;
+        } else if (noteElem) {
+          noteElem.style.display = "block";
+          noteElem.textContent = "Image not found: " + imgs[i];
+        }
+      };
+    }
+
+    function renderImg() {
+      if (slideElem) slideElem.src = imgs[i];
+    }
+
+    function nextImg() {
+      i = (i + 1) % imgs.length;
+      renderImg();
+    }
+
+    function prevImg() {
+      i = (i - 1 + imgs.length) % imgs.length;
+      renderImg();
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        nextImg();
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        prevImg();
+      });
+    }
+
+    var target = new Date("December 31, 2026 14:00:00").getTime();
+    function tickCountdown() {
+      try {
+        var diff = target - Date.now();
+        if (diff <= 0) return;
+        var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+        var dEl = document.getElementById("d");
+        var hEl = document.getElementById("h");
+        var mEl = document.getElementById("m");
+        var sEl = document.getElementById("s");
+        if (dEl) dEl.textContent = pad(Math.floor(diff / 86400000));
+        if (hEl) hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        if (mEl) mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        if (sEl) sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+      } catch (err) {}
+    }
+
+    setInterval(tickCountdown, 1000);
+    tickCountdown();
+  </script>
+</body>
+</html>
