@@ -216,17 +216,21 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 220px;
+      min-height: 240px;
     }
 
     .photo {
-      display: block;
+      display: none;
       width: 100%;
       max-height: 540px;
       object-fit: contain;
       border-radius: 12px;
       margin: 4px auto;
       background-color: #f3ede4;
+    }
+
+    .photo.active {
+      display: block;
     }
 
     .arrow-btn {
@@ -326,7 +330,13 @@
     <div class="slider-box">
       <div class="slider-wrapper">
         <button type="button" class="arrow-btn arrow-right" id="nextBtn" aria-label="Next image">❯</button>
-        <img id="slide" class="photo" src="image_1.png" alt="Samir &amp; Aya" loading="eager" decoding="async" />
+        <img class="photo active" src="image_1.png" alt="Samir &amp; Aya 1" decoding="async" />
+        <img class="photo" src="image_2.png" alt="Samir &amp; Aya 2" decoding="async" />
+        <img class="photo" src="image_3.png" alt="Samir &amp; Aya 3" decoding="async" />
+        <img class="photo" src="image_4.png" alt="Samir &amp; Aya 4" decoding="async" />
+        <img class="photo" src="image_5.jpeg" alt="Samir &amp; Aya 5" decoding="async" />
+        <img class="photo" src="image_6.jpeg" alt="Samir &amp; Aya 6" decoding="async" />
+        <img class="photo" src="image_7.jpeg" alt="Samir &amp; Aya 7" decoding="async" />
         <button type="button" class="arrow-btn arrow-left" id="prevBtn" aria-label="Previous image">❮</button>
       </div>
       <div id="imgNote" class="img-note"></div>
@@ -391,62 +401,60 @@
       coverNode.addEventListener("click", unlockInvite);
     }
 
-    var imgs = [
-      "image_1.png",
-      "image_2.png",
-      "image_3.png",
-      "image_4.png",
-      "image_5.jpeg",
-      "image_6.jpeg",
-      "image_7.jpeg"
-    ];
-    var i = 0;
-    var slideElem = document.getElementById("slide");
+    var slides = Array.prototype.slice.call(document.querySelectorAll(".slider-wrapper .photo"));
     var noteElem = document.getElementById("imgNote");
+    var currentIndex = 0;
 
-    if (slideElem) {
-      slideElem.onload = function () {
-        if (noteElem) {
+    slides.forEach(function (imgEl) {
+      imgEl.addEventListener("error", function () {
+        if (this.dataset.altDone) {
+          if (noteElem && this.classList.contains("active")) {
+            noteElem.style.display = "block";
+            noteElem.textContent = "Image not found: " + this.getAttribute("src");
+          }
+          return;
+        }
+        this.dataset.altDone = "1";
+        var src = this.getAttribute("src") || "";
+        if (/\.png$/i.test(src)) {
+          this.src = src.replace(/\.png$/i, ".jpg");
+        } else if (/\.jpg$/i.test(src)) {
+          this.src = src.replace(/\.jpg$/i, ".jpeg");
+        } else if (/\.jpeg$/i.test(src)) {
+          this.src = src.replace(/\.jpeg$/i, ".png");
+        }
+      });
+
+      imgEl.addEventListener("load", function () {
+        if (noteElem && this.classList.contains("active")) {
           noteElem.style.display = "none";
           noteElem.textContent = "";
         }
-      };
+      });
+    });
 
-      slideElem.onerror = function () {
-        var current = this.getAttribute("src") || imgs[i];
-        var alt = "";
-        if (/\.png$/i.test(current)) {
-          alt = current.replace(/\.png$/i, ".jpg");
-        } else if (/\.jpg$/i.test(current)) {
-          alt = current.replace(/\.jpg$/i, ".jpeg");
-        } else if (/\.jpeg$/i.test(current)) {
-          alt = current.replace(/\.jpeg$/i, ".png");
+    function showSlide(nextIdx) {
+      if (!slides.length) return;
+      currentIndex = (nextIdx + slides.length) % slides.length;
+      slides.forEach(function (imgEl, idx) {
+        if (idx === currentIndex) {
+          imgEl.classList.add("active");
+        } else {
+          imgEl.classList.remove("active");
         }
-        if (alt && !this.dataset.altTried) {
-          this.dataset.altTried = "1";
-          imgs[i] = alt;
-          this.src = alt;
-        } else if (noteElem) {
-          noteElem.style.display = "block";
-          noteElem.textContent = "Image not found: " + imgs[i];
-        }
-      };
-    }
-
-    function renderImg() {
-      if (!slideElem) return;
-      slideElem.dataset.altTried = "";
-      slideElem.src = imgs[i];
+      });
+      if (noteElem) {
+        noteElem.style.display = "none";
+        noteElem.textContent = "";
+      }
     }
 
     function nextImg() {
-      i = (i + 1) % imgs.length;
-      renderImg();
+      showSlide(currentIndex + 1);
     }
 
     function prevImg() {
-      i = (i - 1 + imgs.length) % imgs.length;
-      renderImg();
+      showSlide(currentIndex - 1);
     }
 
     var nextBtn = document.getElementById("nextBtn");
