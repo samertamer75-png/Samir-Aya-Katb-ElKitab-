@@ -6,7 +6,7 @@
   <title>Samir &amp; Aya - Katb Al-Kitab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&family=Cinzel:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -33,29 +33,20 @@
     }
 
     @keyframes cardHeartbeat {
-      0% {
+      0%, 100% {
         transform: scale(1);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0.35);
       }
       14% {
-        transform: scale(1.025);
-        box-shadow: 0 18px 42px rgba(110, 42, 54, 0.22), 0 0 0 12px rgba(212, 175, 55, 0);
+        transform: scale(1.02);
       }
       28% {
         transform: scale(1);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0);
       }
       42% {
-        transform: scale(1.018);
-        box-shadow: 0 16px 38px rgba(110, 42, 54, 0.19), 0 0 0 8px rgba(212, 175, 55, 0);
+        transform: scale(1.014);
       }
       70% {
         transform: scale(1);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0);
-      }
-      100% {
-        transform: scale(1);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(212, 175, 55, 0);
       }
     }
 
@@ -84,13 +75,12 @@
       border: 2.5px solid #d4af37;
       border-radius: 22px;
       padding: 46px 22px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      animation: cardHeartbeat 1.8s ease-in-out infinite;
-      will-change: transform, box-shadow;
+      animation: cardHeartbeat 2s ease-in-out infinite;
     }
 
     .top-line {
@@ -129,7 +119,7 @@
       border-radius: 50%;
       background-color: #8a1c2e;
       border: 2.5px solid #d4af37;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
     }
 
     .card-quote {
@@ -166,17 +156,20 @@
       background-color: #ffffff;
       border: 2.5px solid #d4af37;
       border-radius: 22px;
-      padding: 36px 18px 46px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
+      padding: 32px 18px 46px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
     }
 
     .verse {
       direction: rtl;
       font-family: 'Amiri', serif;
-      font-size: 1.45rem;
-      line-height: 1.9;
-      color: #444;
-      margin: 24px 0;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.85;
+      color: #5a524a;
+      margin: 0 0 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #efe7d8;
     }
 
     .countdown {
@@ -223,35 +216,37 @@
       align-items: center;
       justify-content: center;
       width: 100%;
+      min-height: 220px;
     }
 
     .photo {
       display: block;
       width: 100%;
-      max-height: 560px;
+      max-height: 540px;
       object-fit: contain;
       border-radius: 12px;
       margin: 4px auto;
+      background-color: #f3ede4;
     }
 
     .arrow-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1.5px solid #d4af37;
-      background-color: rgba(110, 42, 54, 0.88);
+      background-color: rgba(110, 42, 54, 0.9);
       color: #fff;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: bold;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 10;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      touch-action: manipulation;
     }
 
     .arrow-btn:active {
@@ -302,7 +297,7 @@
 <body>
 
   <!-- الظرف في النص بالكامل -->
-  <div id="cover" onclick="unlockInvite()">
+  <div id="cover">
     <div class="cover-card">
       <div class="top-line">We invite you to</div>
       <div class="names">Samir &amp; Aya</div>
@@ -315,11 +310,11 @@
 
   <!-- المحتوى الداخلي -->
   <div id="content">
+    <p class="verse">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"</p>
+
     <div class="top-line">We invite you to</div>
     <div class="names">Samir &amp; Aya</div>
     <div class="sub-event">marriage contract signing (Katb Al-Kitab)</div>
-
-    <p class="verse">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"</p>
 
     <div class="countdown">
       <div class="box"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
@@ -331,13 +326,13 @@
     <div class="slider-box">
       <div class="slider-wrapper">
         <button type="button" class="arrow-btn arrow-right" id="nextBtn" aria-label="Next image">❯</button>
-        <img id="slide" class="photo" src="image_1.png" alt="Samir &amp; Aya" />
+        <img id="slide" class="photo" src="image_1.png" alt="Samir &amp; Aya" loading="eager" decoding="async" />
         <button type="button" class="arrow-btn arrow-left" id="prevBtn" aria-label="Previous image">❮</button>
       </div>
       <div id="imgNote" class="img-note"></div>
     </div>
 
-    <audio id="music" loop preload="auto" src="Music.mp3"></audio>
+    <audio id="music" loop preload="none" playsinline src="Music.mp3"></audio>
 
     <div class="details">
       <div><strong>Date:</strong> Thursday, Dec 31, 2026</div>
@@ -351,54 +346,49 @@
 
   <script>
     var audio = document.getElementById("music");
-    var audioSources = ["Music.mp3", "./Music.mp3", "music.mp3", "./music.mp3"];
-    var audioSrcIndex = 0;
+    var audioTriedFallback = false;
 
-    function tryPlayAudio() {
+    function playMusicOnAndroid() {
       try {
         if (!audio) return;
+        audio.muted = false;
         audio.volume = 1.0;
-        var playPromise = audio.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () {
-            audioSrcIndex++;
-            if (audioSrcIndex < audioSources.length) {
-              audio.src = audioSources[audioSrcIndex];
+        var p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            if (!audioTriedFallback) {
+              audioTriedFallback = true;
+              audio.src = "music.mp3";
               audio.load();
-              var nextPromise = audio.play();
-              if (nextPromise && typeof nextPromise.catch === "function") {
-                nextPromise.catch(function () {});
+              var p2 = audio.play();
+              if (p2 && typeof p2.catch === "function") {
+                p2.catch(function () {});
               }
             }
           });
         }
-      } catch (err) {}
+      } catch (e) {}
     }
 
     function unlockInvite() {
-      tryPlayAudio();
+      playMusicOnAndroid();
       var coverEl = document.getElementById("cover");
       var contentEl = document.getElementById("content");
       if (coverEl) {
+        coverEl.style.animation = "none";
         coverEl.style.display = "none";
-        coverEl.style.visibility = "hidden";
-        coverEl.style.opacity = "0";
-        coverEl.style.pointerEvents = "none";
       }
       if (contentEl) {
         contentEl.style.display = "block";
-        contentEl.style.visibility = "visible";
-        contentEl.style.opacity = "1";
       }
       try {
         window.scrollTo(0, 0);
-      } catch (err) {}
+      } catch (e) {}
     }
 
     var coverNode = document.getElementById("cover");
     if (coverNode) {
       coverNode.addEventListener("click", unlockInvite);
-      coverNode.addEventListener("pointerdown", unlockInvite);
     }
 
     var imgs = [
@@ -411,23 +401,8 @@
       "image_7.jpeg"
     ];
     var i = 0;
-    var tried = {};
     var slideElem = document.getElementById("slide");
     var noteElem = document.getElementById("imgNote");
-    var nextBtn = document.getElementById("nextBtn");
-    var prevBtn = document.getElementById("prevBtn");
-
-    function getCandidates(path) {
-      var base = path.replace(/\.(png|jpg|jpeg|PNG|JPG|JPEG)$/, "");
-      return [
-        base + ".png",
-        base + ".jpg",
-        base + ".jpeg",
-        base + ".PNG",
-        base + ".JPG",
-        base + ".JPEG"
-      ];
-    }
 
     if (slideElem) {
       slideElem.onload = function () {
@@ -438,17 +413,19 @@
       };
 
       slideElem.onerror = function () {
-        if (!tried[i]) {
-          tried[i] = { list: getCandidates(imgs[i]), idx: 0 };
+        var current = this.getAttribute("src") || imgs[i];
+        var alt = "";
+        if (/\.png$/i.test(current)) {
+          alt = current.replace(/\.png$/i, ".jpg");
+        } else if (/\.jpg$/i.test(current)) {
+          alt = current.replace(/\.jpg$/i, ".jpeg");
+        } else if (/\.jpeg$/i.test(current)) {
+          alt = current.replace(/\.jpeg$/i, ".png");
         }
-        var st = tried[i];
-        while (st.idx < st.list.length && st.list[st.idx] === this.getAttribute("src")) {
-          st.idx++;
-        }
-        if (st.idx < st.list.length) {
-          var nextPath = st.list[st.idx++];
-          imgs[i] = nextPath;
-          this.src = nextPath;
+        if (alt && !this.dataset.altTried) {
+          this.dataset.altTried = "1";
+          imgs[i] = alt;
+          this.src = alt;
         } else if (noteElem) {
           noteElem.style.display = "block";
           noteElem.textContent = "Image not found: " + imgs[i];
@@ -457,7 +434,9 @@
     }
 
     function renderImg() {
-      if (slideElem) slideElem.src = imgs[i];
+      if (!slideElem) return;
+      slideElem.dataset.altTried = "";
+      slideElem.src = imgs[i];
     }
 
     function nextImg() {
@@ -470,6 +449,8 @@
       renderImg();
     }
 
+    var nextBtn = document.getElementById("nextBtn");
+    var prevBtn = document.getElementById("prevBtn");
     if (nextBtn) {
       nextBtn.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -484,24 +465,25 @@
     }
 
     var target = new Date("December 31, 2026 14:00:00").getTime();
+    var dEl = document.getElementById("d");
+    var hEl = document.getElementById("h");
+    var mEl = document.getElementById("m");
+    var sEl = document.getElementById("s");
+
     function tickCountdown() {
       try {
         var diff = target - Date.now();
         if (diff <= 0) return;
         var pad = function (n) { return n < 10 ? "0" + n : String(n); };
-        var dEl = document.getElementById("d");
-        var hEl = document.getElementById("h");
-        var mEl = document.getElementById("m");
-        var sEl = document.getElementById("s");
         if (dEl) dEl.textContent = pad(Math.floor(diff / 86400000));
         if (hEl) hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
         if (mEl) mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
         if (sEl) sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
-      } catch (err) {}
+      } catch (e) {}
     }
 
-    setInterval(tickCountdown, 1000);
     tickCountdown();
+    setInterval(tickCountdown, 1000);
   </script>
 </body>
 </html>
